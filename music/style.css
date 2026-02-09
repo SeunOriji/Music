@@ -1,0 +1,260 @@
+/* General Reset & Font */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  position: relative;
+  height: 100%;
+  background: url('music.webp') center/cover no-repeat;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Overlay for background blur */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+/* Navbar Styles */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+.nav-brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFD700;
+}
+
+.nav-links a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  border: 1px solid #FFD700;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav-links a:hover {
+  background: #FFD700;
+  color: #1D3942;
+}
+
+/* Welcome Section */
+.container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 120px 20px 20px; /* Adjusted for navbar */
+  z-index: 1;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.left-content {
+  max-width: 700px;
+  padding: 30px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  animation: slideInLeft 1s ease forwards;
+}
+
+.left-content .text-box h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #FFD700;
+}
+
+.left-content .text-box p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* About, Services, Contact Sections */
+section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+section h2 {
+  font-size: 36px;
+  color: #FFD700;
+  margin-bottom: 20px;
+}
+
+section p,
+section ul {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+section ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+section ul li {
+  margin-bottom: 12px;
+}
+
+/* Services Icons */
+section ul li i {
+  color: #FFD700;
+  margin-right: 10px;
+}
+
+/* Form Styles (Sign Up/Login) */
+.form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 16px;
+  width: 350px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+}
+
+.card h2 {
+  text-align: center;
+  color: #FFD700;
+  margin-bottom: 24px;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-box input {
+  margin: 12px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #333;
+  font-size: 14px;
+}
+
+.form-box input:focus {
+  outline: 2px solid #FFD700;
+}
+
+.form-box button {
+  margin-top: 16px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #FFD700;
+  color: #1D3942;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.form-box button:hover {
+  background: #FFC107;
+}
+
+/* Text for toggle between forms (Login/Sign Up) */
+.toggle-text {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #eee;
+}
+
+.toggle-text a {
+  color: #FFD700;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.toggle-text a:hover {
+  text-decoration: underline;
+}
+
+/* Scroll Animation */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+
+  .nav-links {
+    margin-top: 10px;
+  }
+
+  .container {
+    padding-top: 140px;
+  }
+
+  .left-content {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .card {
+    width: 90%;
+  }
+}
